@@ -1,0 +1,179 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saluman &amp; Co. Pre-order</title>
+<meta name="claude:search" content="Pre-order menu and order form for Saluman &amp; Co., a school-fair booth selling traditional Filipino candy and desserts. Browse the price list, build an order, and choose pick-up or delivery within school with a time. Brown and cream, Christmas-fair feel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf3e6;--card:#fffaf2;--ink:#3b2412;--muted:#7a6350;--brand:#8b5a2b;--brand-ink:#fff7ea;--peach:#ffe0c7;--line:#e6d3b8;--red:#b3261e;--green:#2f6b3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241710;--card:#302015;--ink:#f6e8d5;--muted:#c4aa8c;--brand:#d9a066;--brand-ink:#2a1a0e;--peach:#4a3220;--line:#4d3724;--red:#ff8a80;--green:#8fd19b}}
+:root[data-theme="dark"]{--bg:#241710;--card:#302015;--ink:#f6e8d5;--muted:#c4aa8c;--brand:#d9a066;--brand-ink:#2a1a0e;--peach:#4a3220;--line:#4d3724;--red:#ff8a80;--green:#8fd19b}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+header{background:var(--brand);color:var(--brand-ink);text-align:center;padding:22px 16px 16px}
+header svg{width:84px;height:84px}
+h1{margin:6px 0 0;font-size:2rem;letter-spacing:.02em}
+header p{margin:2px 0 0;font-style:italic;opacity:.9}
+nav{display:flex;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav button{flex:1;padding:14px 8px;background:none;border:0;border-bottom:4px solid transparent;font-weight:bold;font-size:1.05rem;cursor:pointer;color:var(--muted)}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
+.badge{display:inline-block;min-width:1.5em;padding:0 .4em;margin-left:.4em;border-radius:1em;background:var(--brand);color:var(--brand-ink);font-size:.85rem}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h2{margin:6px 0 4px;font-size:1.5rem}
+.sub{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.item h3{margin:0;font-size:1.15rem}
+.item .note{color:var(--muted);font-size:.92rem;flex:1}
+.price{font-size:1.2rem;font-weight:bold;color:var(--brand)}
+.item.box{background:var(--peach);grid-column:1/-1}
+.btn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:10px 14px;font-weight:bold;cursor:pointer}
+.btn.alt{background:none;color:var(--ink);border:2px solid var(--brand)}
+.btn.wide{width:100%;padding:14px;font-size:1.1rem}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+fieldset{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:0 0 16px;padding:14px}
+legend{font-weight:bold;padding:0 6px}
+label{display:block;margin:10px 0 4px;font-weight:bold}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice label{margin:0;border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font-weight:normal;display:flex;gap:8px;align-items:flex-start}
+.choice label:has(input:checked){border-color:var(--brand);background:var(--peach)}
+.choice b{display:block}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.line:last-child{border:0}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--brand);background:none;font-weight:bold;font-size:1.1rem;cursor:pointer}
+.qty span{min-width:1.6em;text-align:center;font-weight:bold}
+.total{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:bold;padding-top:12px}
+.err{color:var(--red);font-weight:bold;margin:8px 0 0}
+.empty{color:var(--muted);font-style:italic}
+.done{background:var(--card);border:2px solid var(--green);border-radius:14px;padding:16px}
+.done h2{color:var(--green)}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+[hidden]{display:none!important}
+@media (max-width:420px){.choice{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.badge.pop{animation:pop .25s}@keyframes pop{50%{transform:scale(1.4)}}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff7ea"/><circle cx="50" cy="50" r="42" fill="none" stroke="#8b5a2b" stroke-width="3"/><path d="M12 56a38 38 0 0 0 76 0z" fill="#6f4520"/><path d="M42 18l6 36h-14z" fill="#ffd2ae"/><ellipse cx="60" cy="38" rx="9" ry="17" fill="#ffe0c7" transform="rotate(12 60 38)"/><ellipse cx="30" cy="44" rx="12" ry="10" fill="#e9e4dd"/></svg>
+<h1>Saluman &amp; Co.</h1>
+<p>Specialty Filipino Candy</p>
+</header>
+<nav role="tablist" aria-label="Sections">
+<button role="tab" id="t-menu" aria-selected="true" aria-controls="p-menu">Menu</button>
+<button role="tab" id="t-order" aria-selected="false" aria-controls="p-order">Pre-order<span class="badge" id="badge" hidden>0</span></button>
+</nav>
+<main>
+<section id="p-menu" role="tabpanel" aria-labelledby="t-menu">
+<h2>Our menu</h2>
+<p class="sub">Traditional Filipino candy and desserts, made for the school fair.</p>
+<div class="grid" id="menu"></div>
+</section>
+
+<section id="p-order" role="tabpanel" aria-labelledby="t-order" hidden>
+<div id="form-wrap">
+<h2>Pre-order</h2>
+<p class="sub">Choose your treats, then tell us how and when you want them.</p>
+<fieldset><legend>1. Your order</legend><div id="lines"></div><div class="total"><span>Total</span><span id="total">₱0</span></div></fieldset>
+
+<fieldset><legend>2. Your details</legend>
+<label for="name">Name</label><input type="text" id="name" autocomplete="name">
+<label for="grade">Grade and section</label><input type="text" id="grade" placeholder="e.g. 9-Damascus B">
+<label for="contact">Contact number or chat handle</label><input type="text" id="contact">
+</fieldset>
+
+<fieldset><legend>3. Pick-up or delivery</legend>
+<div class="choice">
+<label><input type="radio" name="mode" value="Pick-up" checked><span><b>Pick-up</b>Get it at our booth</span></label>
+<label><input type="radio" name="mode" value="Delivery"><span><b>Delivery</b>We bring it to you in school</span></label>
+</div>
+<label for="date">Fair day (optional)</label><input type="date" id="date">
+<label for="time" id="time-l">Pick-up time</label><select id="time"></select>
+<div id="deliv" hidden>
+<label for="place">Delivery place</label>
+<select id="place"></select>
+<label for="spot">Room, table, or other details</label>
+<input type="text" id="spot" placeholder="e.g. Room 204, near the stairs">
+</div>
+<label for="notes">Notes (optional)</label><textarea id="notes" rows="2"></textarea>
+</fieldset>
+<div class="err" id="err" role="alert" hidden></div>
+<button class="btn wide" id="submit">Place pre-order</button>
+</div>
+
+<div class="done" id="done" hidden>
+<h2>Pre-order placed</h2>
+<p>Show this summary at our booth or send it to a Saluman &amp; Co. member to confirm. Pay when you receive your order.</p>
+<pre id="summary"></pre>
+<div class="row"><button class="btn" id="copy">Copy summary</button><button class="btn alt" id="again">Start a new order</button></div>
+<p id="copied" class="sub" hidden>Copied.</p>
+</div>
+</section>
+</main>
+
+<script>
+const ITEMS=[
+{id:'pas',n:'Pastillas',p:8,u:'per piece',d:'Soft, milky sweet rolled in sugar.'},
+{id:'pol',n:'Polvoron',p:12,u:'per piece',d:'Crumbly toasted-flour candy that melts in your mouth.'},
+{id:'yem',n:'Yema',p:10,u:'per piece',d:'Creamy custard candy made from egg yolk and milk.'},
+{id:'mag',n:'Magic Water',p:35,u:'per 350ml',d:'Our house drink to go with your sweets.'},
+{id:'lfh',n:'Leche Flan (half)',p:80,u:'half',d:'Silky caramel custard, a half-size serving.'},
+{id:'lff',n:'Leche Flan (whole)',p:150,u:'whole',d:'Silky caramel custard, the full whole.'},
+{id:'ice',n:'Ice Candy',p:15,u:'per piece',d:'Frozen sweet treat from childhood.'},
+{id:'mac',n:'Macapuno Candy',p:10,u:'per piece',d:'Chewy sweetened coconut sport candy.'},
+{id:'bib',n:'Bibingka',p:120,u:'per piece',d:'Warm rice cake, a Filipino Christmas favorite.'},
+{id:'box',n:'Pasalubong Box',p:300,u:'per box',d:'6 of each candy, packed as a gift.',box:1}];
+const PLACES=['School gate / lobby','Canteen','Library','Covered court / gym','Quadrangle','Elementary building','High school building','Faculty room area','Other (write below)'];
+const cart={};const $=s=>document.querySelector(s);
+const peso=n=>'₱'+n.toLocaleString('en-PH');
+$('#menu').innerHTML=ITEMS.map(i=>`<div class="item${i.box?' box':''}"><h3>${i.n}</h3><div class="note">${i.d}</div><div class="price">${peso(i.p)} <small style="font-weight:normal;color:var(--muted)">${i.u}</small></div><button class="btn" data-add="${i.id}">Add to order</button></div>`).join('');
+function slots(){const a=[];for(let m=9*60;m<=15*60+45;m+=15){const h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM';a.push(`${((h+11)%12)+1}:${String(mm).padStart(2,'0')} ${ap}`)}return a}
+$('#time').innerHTML=slots().map(s=>`<option>${s}</option>`).join('');
+$('#place').innerHTML=PLACES.map(s=>`<option>${s}</option>`).join('');
+function tab(w){for(const k of['menu','order']){$('#p-'+k).hidden=k!==w;$('#t-'+k).setAttribute('aria-selected',k===w)}window.scrollTo(0,0)}
+$('#t-menu').onclick=()=>tab('menu');$('#t-order').onclick=()=>tab('order');
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function render(){
+const c=count(),b=$('#badge');b.hidden=!c;b.textContent=c;
+const ids=Object.keys(cart);
+$('#lines').innerHTML=ids.length?ids.map(id=>{const i=ITEMS.find(x=>x.id===id);return `<div class="line"><div><b>${i.n}</b><br><small>${peso(i.p)} each</small></div><div class="qty"><button data-dec="${id}" aria-label="Remove one ${i.n}">−</button><span>${cart[id]}</span><button data-inc="${id}" aria-label="Add one ${i.n}">+</button></div><b>${peso(i.p*cart[id])}</b></div>`}).join(''):'<p class="empty">Nothing yet. Add items from the Menu tab.</p>';
+$('#total').textContent=peso(total())}
+function total(){return Object.entries(cart).reduce((s,[id,q])=>s+ITEMS.find(x=>x.id===id).p*q,0)}
+document.addEventListener('click',e=>{
+const t=e.target.closest('button');if(!t)return;
+if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;render();b=$('#badge');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');const o=t.textContent;t.textContent='Added';setTimeout(()=>t.textContent=o,700)}
+if(t.dataset.inc){cart[t.dataset.inc]++;render()}
+if(t.dataset.dec){if(--cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];render()}});
+var b;
+function mode(){return document.querySelector('input[name=mode]:checked').value}
+document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{const d=mode()==='Delivery';$('#deliv').hidden=!d;$('#time-l').textContent=d?'Delivery time':'Pick-up time'});
+function showErr(m){const e=$('#err');e.textContent=m;e.hidden=false}
+$('#submit').onclick=()=>{
+$('#err').hidden=true;
+if(!count())return showErr('Add at least one item to your order.');
+if(!$('#name').value.trim())return showErr('Enter your name.');
+if(!$('#grade').value.trim())return showErr('Enter your grade and section.');
+const d=mode()==='Delivery';
+if(d&&$('#place').value.startsWith('Other')&&!$('#spot').value.trim())return showErr('Describe the delivery place in the details box.');
+if(d&&!$('#spot').value.trim())return showErr('Add the room, table, or details so we can find you.');
+const L=[`Saluman & Co. pre-order`,`Name: ${$('#name').value.trim()} (${$('#grade').value.trim()})`];
+if($('#contact').value.trim())L.push(`Contact: ${$('#contact').value.trim()}`);
+L.push('',...Object.entries(cart).map(([id,q])=>{const i=ITEMS.find(x=>x.id===id);return `${q} x ${i.n} - ${peso(i.p*q)}`}),`Total: ${peso(total())}`,'');
+L.push(`${mode()}${$('#date').value?' on '+$('#date').value:''} at ${$('#time').value}`);
+if(d)L.push(`Deliver to: ${$('#place').value} - ${$('#spot').value.trim()}`);
+if($('#notes').value.trim())L.push(`Notes: ${$('#notes').value.trim()}`);
+$('#summary').textContent=L.join('\n');
+$('#form-wrap').hidden=true;$('#done').hidden=false;window.scrollTo(0,0)};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#summary').textContent);$('#copied').hidden=false}catch(e){const r=document.createRange();r.selectNodeContents($('#summary'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
+$('#again').onclick=()=>{for(const k in cart)delete cart[k];render();$('#done').hidden=true;$('#form-wrap').hidden=false;$('#copied').hidden=true};
+render();
+</script>
+</body>
+</html>
